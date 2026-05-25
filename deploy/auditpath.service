@@ -1,0 +1,14 @@
+[Unit]
+Description=AuditPath multi-agent service
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/auditpath
+EnvironmentFile=/opt/auditpath/.env
+ExecStart=/opt/auditpath/.venv/bin/python -m auditpath.run --mode audit
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
